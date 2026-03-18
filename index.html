@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OCS Ethics Commission — Strategy & CSR Activity</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{
+  --bg:#080e1a;--bg2:#0d1526;--bg3:#121d33;--card:#162038;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --teal:#0ea5c8;--teal-light:#38c5e8;--teal-dim:rgba(14,165,200,0.12);--teal-dim2:rgba(14,165,200,0.2);
+  --gold:#f0a030;--gold-light:#ffc050;--gold-dim:rgba(240,160,48,0.13);--gold-dim2:rgba(240,160,48,0.22);
+  --green:#16a34a;--green-light:#22c55e;--green-dim:rgba(22,163,74,0.13);
+  --red:#dc2626;--red-light:#f87171;--red-dim:rgba(220,38,38,0.12);
+  --orange:#ea580c;--orange-dim:rgba(234,88,12,0.13);
+  --text:#e8edf5;--text2:#8fa3c0;--text3:#4a6080;
+  --font-display:'DM Serif Display',serif;--font-mono:'DM Mono',monospace;--font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%, rgba(14,165,200,0.06) 0%, transparent 60%),radial-gradient(ellipse at 80% 100%, rgba(240,160,48,0.04) 0%, transparent 60%);pointer-events:none;z-index:0}
+.page{position:relative;z-index:1}
+
+/* HEADER */
+.site-header{background:var(--bg2);border-bottom:1px solid var(--border);height:54px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.header-logo{display:flex;align-items:center;gap:10px}
+.header-ocs{font-family:var(--font-display);font-size:20px;color:var(--text);letter-spacing:.02em}
+.header-tag{font-family:var(--font-mono);font-size:10px;color:var(--teal);letter-spacing:.14em;text-transform:uppercase}
+.header-right{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase}
+
+/* PROGRESS */
+.progress-bar{height:2px;background:var(--border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));transition:width .4s ease}
+
+/* STEP NAV */
+.step-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:.65rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.step-dot{width:22px;height:22px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:9px;color:var(--text3);transition:all .3s;flex-shrink:0}
+.step-dot.active{border-color:var(--teal);color:var(--teal);background:var(--teal-dim)}
+.step-dot.done{border-color:var(--teal);background:var(--teal);color:var(--bg)}
+.step-line{width:14px;height:1px;background:var(--border);flex-shrink:0}
+.step-label{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-left:8px}
+
+/* CSR TRACKER */
+.csr-tracker{background:var(--bg2);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:none}
+.csr-tracker.visible{display:block}
+.csr-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.csr-label{font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+.csr-bar-wrap{flex:1;height:6px;background:var(--border2);border-radius:3px;overflow:hidden}
+.csr-bar-fill{height:100%;border-radius:3px;transition:width .5s ease,background .5s ease;background:var(--teal)}
+.csr-score{font-family:var(--font-mono);font-size:14px;font-weight:500;flex-shrink:0;min-width:48px;text-align:right;transition:color .4s}
+.csr-badges{display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0}
+.csr-chip{font-family:var(--font-mono);font-size:9px;padding:2px 7px;border-radius:3px;transition:all .3s;white-space:nowrap}
+.csr-chip.pos{background:var(--green-dim);color:var(--green-light);border:1px solid rgba(22,163,74,0.3)}
+.csr-chip.neg{background:var(--red-dim);color:var(--red-light);border:1px solid rgba(220,38,38,0.3)}
+.csr-chip.zero{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+
+/* CONTAINER */
+.container{max-width:860px;margin:0 auto;padding:2.5rem 2rem 6rem}
+.screen{display:none;animation:fadeUp .35s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* TYPE */
+.phase-tag{font-family:var(--font-mono);font-size:10px;color:var(--teal);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+h1{font-family:var(--font-display);font-size:34px;color:var(--text);line-height:1.2;margin-bottom:.5rem}
+h2{font-family:var(--font-display);font-size:24px;color:var(--text);margin-bottom:.5rem}
+.lead{font-size:14px;color:var(--text2);line-height:1.75;max-width:620px}
+
+/* PILLAR BADGE */
+.pillar-badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid var(--teal-dim2);border-radius:5px;padding:5px 12px;font-family:var(--font-mono);font-size:10px;color:var(--teal-light);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.pillar-badge.gold{background:var(--gold-dim);border-color:var(--gold-dim2);color:var(--gold-light)}
+.pillar-badge.green{background:var(--green-dim);border-color:rgba(22,163,74,0.3);color:var(--green-light)}
+.pillar-badge.orange{background:var(--orange-dim);border-color:rgba(234,88,12,0.3);color:#fb923c}
+.pillar-badge.purple{background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3);color:#a78bfa}
+
+/* CONCEPT CARD */
+.concept-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:6px;padding:.875rem 1.1rem;margin-bottom:1.25rem}
+.concept-card.gold{border-left-color:var(--gold)}
+.concept-card.green{border-left-color:var(--green-light)}
+.concept-card.orange{border-left-color:#fb923c}
+.concept-card.purple{border-left-color:#a78bfa}
+.concept-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;color:var(--teal-light)}
+.concept-label.gold{color:var(--gold-light)}
+.concept-label.green{color:var(--green-light)}
+.concept-card p{font-size:13px;color:var(--text2);line-height:1.7}
+.concept-card strong{color:var(--text);font-weight:500}
+
+/* SCENARIO */
+.scenario-card{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:.875rem 1.1rem;margin-bottom:1rem}
+.scenario-eyebrow{font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.scenario-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px}
+.scenario-body{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* DECISION CARDS */
+.decision-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;margin-bottom:8px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s,background .2s}
+.decision-card:hover{border-color:var(--border2)}
+.decision-card.chosen{border-color:var(--teal);background:var(--teal-dim)}
+.decision-letter{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:var(--text3);margin-top:1px;transition:all .2s}
+.decision-card.chosen .decision-letter{border-color:var(--teal);background:var(--teal);color:var(--bg)}
+.decision-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.decision-body{font-size:11px;color:var(--text2);line-height:1.55}
+
+/* RESULT CALLOUT */
+.result-callout{border-radius:5px;padding:.7rem 1rem;margin-top:.75rem;font-size:12px;line-height:1.65;display:none}
+.result-callout.show{display:block}
+.result-callout.good{background:var(--green-dim);border:1px solid rgba(22,163,74,0.3);color:#86efac}
+.result-callout.warn{background:rgba(234,88,12,0.1);border:1px solid rgba(234,88,12,0.3);color:#fdba74}
+.result-callout.bad{background:var(--red-dim);border:1px solid rgba(220,38,38,0.3);color:#fca5a5}
+.result-label{font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+
+/* ACTION PROPOSAL */
+.action-wrap{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:5px;padding:.875rem 1.1rem;margin-top:1.25rem}
+.action-label{font-family:var(--font-mono);font-size:9px;color:var(--gold-light);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.action-prompt{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:.75rem}
+.action-hints{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.75rem}
+.action-hint{font-family:var(--font-mono);font-size:9px;color:var(--text3);border:1px solid var(--border);border-radius:3px;padding:3px 8px}
+.action-textarea{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:var(--font-body);font-size:12px;line-height:1.6;padding:.5rem .75rem;resize:vertical;min-height:80px;outline:none;transition:border-color .15s}
+.action-textarea::placeholder{color:var(--text3);font-style:italic}
+.action-textarea:focus{border-color:var(--gold)}
+.char-hint{font-family:var(--font-mono);font-size:9px;color:var(--text3);margin-top:4px;text-align:right}
+
+/* ORG GRID */
+.org-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.5rem 0}
+.org-card{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:1rem 1.1rem;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden}
+.org-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--card-color,var(--teal))}
+.org-card:hover{border-color:var(--border2)}
+.org-card.selected{border-color:var(--card-color,var(--teal));background:rgba(14,165,200,0.05)}
+.org-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.org-card.selected .org-check{opacity:1}
+.org-code{font-family:var(--font-mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.org-name{font-family:var(--font-display);font-size:17px;color:var(--text);margin-bottom:3px}
+.org-tag{font-size:11px;color:var(--text3);font-family:var(--font-mono);margin-bottom:7px}
+.org-desc{font-size:12px;color:var(--text2);line-height:1.5}
+
+/* TEAM INPUT */
+.team-input-wrap{margin:1.25rem 0}
+.team-input-label{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;display:block}
+.team-input{background:var(--card);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-family:var(--font-body);font-size:14px;padding:.5rem .875rem;outline:none;width:100%;max-width:320px;transition:border-color .15s}
+.team-input:focus{border-color:var(--teal)}
+.team-input::placeholder{color:var(--text3)}
+
+/* INFO BOX */
+.info-box{background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:4px;padding:.75rem 1rem;font-size:12px;color:var(--text2);line-height:1.65;margin-top:.75rem}
+
+/* WELCOME FEATURES */
+.welcome-hero{text-align:center;padding:2rem 0 2.25rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.ocs-wordmark{font-family:var(--font-display);font-size:13px;color:var(--teal);letter-spacing:.3em;text-transform:uppercase;margin-bottom:.75rem}
+.feature-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.feature-chip{font-family:var(--font-mono);font-size:10px;color:var(--text3);border:1px solid var(--border);border-radius:3px;padding:4px 10px}
+
+/* KNOWLEDGE CHECK */
+.kc-wrap{margin-bottom:1.5rem}
+.kc-question{font-size:13px;font-weight:500;color:var(--text);margin-bottom:.6rem;line-height:1.5}
+.kc-options{display:flex;flex-direction:column;gap:6px}
+.kc-opt{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:.6rem .875rem;cursor:pointer;font-size:12px;color:var(--text2);transition:all .2s;display:flex;gap:10px;align-items:center}
+.kc-opt:hover{border-color:var(--border2)}
+.kc-opt.selected-right{border-color:var(--green-light);background:var(--green-dim);color:#86efac}
+.kc-opt.selected-wrong{border-color:var(--red-light);background:var(--red-dim);color:#fca5a5}
+.kc-opt.reveal-right{border-color:var(--green-light);background:var(--green-dim);color:#86efac}
+.kc-mark{flex-shrink:0;width:18px;height:18px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:9px;color:var(--text3)}
+.kc-opt.selected-right .kc-mark,.kc-opt.reveal-right .kc-mark{background:var(--green-light);border-color:var(--green-light);color:var(--bg)}
+.kc-opt.selected-wrong .kc-mark{background:var(--red-light);border-color:var(--red-light);color:var(--bg)}
+.kc-feedback{font-size:11px;margin-top:6px;padding:.5rem .75rem;border-radius:4px;display:none}
+.kc-feedback.show{display:block}
+.kc-feedback.right{background:var(--green-dim);color:#86efac;border:1px solid rgba(22,163,74,0.3)}
+.kc-feedback.wrong{background:var(--red-dim);color:#fca5a5;border:1px solid rgba(220,38,38,0.3)}
+
+/* STRATEGY BOARD */
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.5rem 0}
+.strategy-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.875rem 1.1rem}
+.strategy-card-pillar{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.strategy-card-action{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:.75rem;min-height:36px;font-style:italic}
+.strategy-card-action.filled{font-style:normal;color:var(--text)}
+.eval-checks{display:flex;flex-direction:column;gap:5px}
+.eval-check{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text3);cursor:pointer;transition:color .15s}
+.eval-check:hover{color:var(--text2)}
+.eval-check input{accent-color:var(--teal);width:13px;height:13px;cursor:pointer}
+.eval-check.checked{color:var(--teal-light)}
+
+/* DEBRIEF */
+.debrief-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.1rem 1.25rem;margin-bottom:12px}
+.debrief-card h3{font-family:var(--font-mono);font-size:11px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.debrief-row{font-size:13px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border);line-height:1.55;display:flex;gap:8px}
+.debrief-row:last-child{border-bottom:none}
+.debrief-icon{font-family:var(--font-mono);font-size:11px;color:var(--green-light);flex-shrink:0;margin-top:1px}
+.examples-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.example-item{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:.6rem .875rem}
+.ex-label{font-family:var(--font-mono);font-size:9px;color:var(--teal-light);margin-bottom:2px}
+.ex-val{font-size:11px;color:var(--text2);line-height:1.4}
+.closing-box{background:linear-gradient(135deg,var(--bg3),var(--card));border:1px solid var(--teal-dim2);border-radius:6px;padding:1.25rem 1.5rem;margin-top:1.5rem;text-align:center}
+.closing-box p{font-size:13px;color:var(--text2);line-height:1.8;max-width:560px;margin:0 auto}
+.download-btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--bg);border:none;border-radius:5px;padding:.75rem 1.5rem;font-family:var(--font-mono);font-size:12px;font-weight:500;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;margin-top:1.5rem}
+.download-btn:hover{background:var(--teal-light)}
+
+/* FOOTER */
+.footer-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:.875rem 2rem;display:flex;align-items:center;justify-content:space-between;z-index:100}
+.nav-info{font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.06em}
+.nav-info span{color:var(--teal)}
+.nav-btns{display:flex;gap:8px}
+.btn{font-family:var(--font-mono);font-size:11px;font-weight:500;padding:7px 20px;border-radius:4px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;letter-spacing:.06em;transition:all .15s}
+.btn:hover{border-color:var(--text2);color:var(--text)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.btn.primary:hover{background:var(--teal-light);border-color:var(--teal-light)}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+
+@media(max-width:600px){.org-grid,.strategy-grid,.examples-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="page">
+
+<header class="site-header">
+  <div class="header-logo">
+    <div class="header-ocs">OCS</div>
+    <div class="header-tag">Ethics Commission · Active Session</div>
+  </div>
+  <div class="header-right" id="team-display">Team Assignment Pending</div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+<div class="step-nav">
+  <div class="step-dot active" id="dot-0">1</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-1">2</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-2">3</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-3">4</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-4">5</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-5">6</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-6">7</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-7">8</div><div class="step-line"></div>
+  <div class="step-dot" id="dot-8">9</div>
+  <span class="step-label" id="step-label">Team Setup</span>
+</div>
+
+<!-- CSR TRACKER -->
+<div class="csr-tracker" id="csr-tracker">
+  <div class="csr-inner">
+    <div class="csr-label">CSR Credibility Index</div>
+    <div class="csr-bar-wrap"><div class="csr-bar-fill" id="csr-fill" style="width:0%"></div></div>
+    <div class="csr-score" id="csr-score" style="color:var(--text2)">0 / 100</div>
+    <div class="csr-badges" id="csr-badges"></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ 0: SETUP ═══════════ -->
+<div class="screen active" id="screen-0">
+  <div class="welcome-hero">
+    <div class="ocs-wordmark">OCS · Internal Memo — Ethics Commission</div>
+    <h1>Operation Clean Slate</h1>
+    <p class="lead" style="margin:.875rem auto 0">Danielle's back from the executive retreat and she has Thoughts. The good news: OCS is getting a real CSR strategy. The bad news: you're the ones who have to build it. She wants five specific, innovative, actionable pillars — and she will absolutely read every word you write.</p>
+    <div class="feature-row">
+      <div class="feature-chip">Business Ethics</div>
+      <div class="feature-chip">CSR Strategy</div>
+      <div class="feature-chip">Triple Bottom Line</div>
+      <div class="feature-chip">DEI</div>
+      <div class="feature-chip">Sustainability</div>
+      <div class="feature-chip">Employee Well-being</div>
+    </div>
+  </div>
+
+  <div class="phase-tag">Step 1 — Team Setup</div>
+  <h2>First things first: who are you, and what does OCS actually make?</h2>
+  <p class="lead" style="margin-bottom:1.5rem">OCS is famously vague about its products — even internally. Select your division below. The situations you'll face as middle managers depend on where in OCS you work. Then tell us your team name so Danielle knows who to thank (or blame).</p>
+
+  <div class="org-grid">
+    <div class="org-card" style="--card-color:#0ea5c8" onclick="selectOrg(0,this)">
+      <div class="org-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#080e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="org-code">Division A · OCS-Tech</div>
+      <div class="org-name">Enterprise Software</div>
+      <div class="org-tag">B2B SaaS · Cloud Operations</div>
+      <div class="org-desc">You build enterprise software companies use to manage everything from inventory to employee birthdays. Nobody fully understands your product — including some of your own engineers.</div>
+    </div>
+    <div class="org-card" style="--card-color:#f0a030" onclick="selectOrg(1,this)">
+      <div class="org-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#080e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="org-code">Division B · OCS-Mfg</div>
+      <div class="org-name">Precision Manufacturing</div>
+      <div class="org-tag">Industrial Components · Supply Chain</div>
+      <div class="org-desc">You manufacture components used in appliances, vehicles, and medical devices. Your parts are inside things people use daily and have absolutely no idea OCS made.</div>
+    </div>
+    <div class="org-card" style="--card-color:#22c55e" onclick="selectOrg(2,this)">
+      <div class="org-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#080e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="org-code">Division C · OCS-Retail</div>
+      <div class="org-name">Lifestyle Consumer Brand</div>
+      <div class="org-tag">DTC · E-commerce · Brand</div>
+      <div class="org-desc">You run a direct-to-consumer lifestyle brand. You have an app, a newsletter, and strong opinions about sustainable packaging. Your customers care deeply about your values.</div>
+    </div>
+    <div class="org-card" style="--card-color:#a78bfa" onclick="selectOrg(3,this)">
+      <div class="org-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#080e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="org-code">Division D · OCS-Services</div>
+      <div class="org-name">Professional Services</div>
+      <div class="org-tag">Consulting · Managed Services</div>
+      <div class="org-desc">You provide consulting and managed services to mid-market firms. Your clients trust you with their most sensitive operational data and judge you constantly on your professional conduct.</div>
+    </div>
+  </div>
+
+  <div class="team-input-wrap">
+    <label class="team-input-label" for="team-name-input">Team Name</label>
+    <input type="text" class="team-input" id="team-name-input" placeholder="e.g. Team Vanguard, The Ethics Squad..." oninput="teamName=this.value;document.getElementById('team-display').textContent=teamName||'Team Assignment Pending'">
+  </div>
+  <div class="info-box" id="setup-hint">Select your OCS division and enter a team name, then click <strong>Next</strong> to begin.</div>
+</div>
+
+<!-- ═══════════ 1: ETHICS SCAN ═══════════ -->
+<div class="screen" id="screen-1">
+  <div class="phase-tag">Phase 1 — Ethics Foundation Scan</div>
+  <h2>Before you write strategy, let's see what you actually know</h2>
+  <p class="lead" style="margin-bottom:1.75rem">Three scenarios from Chapter 9. No penalty for wrong answers — this is calibration, not a trap. Danielle wants the strategy grounded in actual frameworks, not vibes. Pick the best answer, then read the explanation.</p>
+
+  <div class="kc-wrap" id="kc-0">
+    <div class="kc-question">1. Your VP of Finance pulls you into a conference room and explains that OCS has been booking projected future revenue as actual revenue this quarter to hit targets — and he needs your sign-off to make it look like a department-level decision rather than an executive one. "The revenue will materialize," he says. "We're just moving the timeline." This situation most closely mirrors which real company?</div>
+    <div class="kc-options">
+      <div class="kc-opt" onclick="answerKC(0,0,false,this)"><div class="kc-mark">A</div>Johnson &amp; Johnson — they handled a crisis with radical transparency and it paid off</div>
+      <div class="kc-opt" onclick="answerKC(0,1,true,this)"><div class="kc-mark">B</div>Enron — executives hid losses off-books and booked fake revenue until the whole thing collapsed</div>
+      <div class="kc-opt" onclick="answerKC(0,2,false,this)"><div class="kc-mark">C</div>Patagonia — they voluntarily took a financial hit to honor an environmental commitment</div>
+      <div class="kc-opt" onclick="answerKC(0,3,false,this)"><div class="kc-mark">D</div>Theranos — wait, is this definitely not a Theranos situation?</div>
+    </div>
+    <div class="kc-feedback" id="kc-fb-0"></div>
+  </div>
+
+  <hr class="div">
+  <div class="kc-wrap" id="kc-1">
+    <div class="kc-question">2. Your manager has never once broken a rule. She follows every law, files every report on time, and hits every compliance checkbox. She also makes every decision based purely on what maximizes short-term profit, and when someone raises an ethical concern she says "if it's legal, it's fine." According to the three-manager framework, she is:</div>
+    <div class="kc-options">
+      <div class="kc-opt" onclick="answerKC(1,0,false,this)"><div class="kc-mark">A</div>A Moral Manager — she follows the rules and that's genuinely what matters</div>
+      <div class="kc-opt" onclick="answerKC(1,1,false,this)"><div class="kc-mark">B</div>An Immoral Manager — profit-first is inherently unethical</div>
+      <div class="kc-opt" onclick="answerKC(1,2,true,this)"><div class="kc-mark">C</div>An Amoral Manager — compliant, but ethically disengaged; legal and ethical aren't the same thing</div>
+      <div class="kc-opt" onclick="answerKC(1,3,false,this)"><div class="kc-mark">D</div>A CEO — she sounds like she's running the whole place honestly</div>
+    </div>
+    <div class="kc-feedback" id="kc-fb-1"></div>
+  </div>
+
+  <hr class="div">
+  <div class="kc-wrap" id="kc-2">
+    <div class="kc-question">3. OCS operates globally. You're in a meeting about standards for a new regional office, and a director says: "Look, what's acceptable here is different from what's acceptable at HQ. We need to match local norms and customs — we can't impose our home-country standards on a different culture." What ethical framework is he using?</div>
+    <div class="kc-options">
+      <div class="kc-opt" onclick="answerKC(2,0,false,this)"><div class="kc-mark">A</div>Ethical Universalism — some principles apply everywhere, full stop</div>
+      <div class="kc-opt" onclick="answerKC(2,1,true,this)"><div class="kc-mark">B</div>Ethical Relativism — right and wrong are defined by local cultural context</div>
+      <div class="kc-opt" onclick="answerKC(2,2,false,this)"><div class="kc-mark">C</div>Integrated Social Contracts Theory — blending global norms with local customs</div>
+      <div class="kc-opt" onclick="answerKC(2,3,false,this)"><div class="kc-mark">D</div>Vibes-based Ethics — going with your gut and hoping for the best</div>
+    </div>
+    <div class="kc-feedback" id="kc-fb-2"></div>
+  </div>
+</div>
+
+<!-- ═══════════ 2: PILLAR 1 — ETHICS ═══════════ -->
+<div class="screen" id="screen-2">
+  <div class="pillar-badge">Pillar 1 of 5 · Ethical Standards</div>
+  <h2>Keeping OCS from becoming the next Enron</h2>
+  <p class="lead" style="margin-bottom:1.25rem">This pillar is about ensuring OCS and its employees actually behave ethically — not just technically legally. As a middle manager, you're the person in the room when these calls get made.</p>
+
+  <div class="concept-card">
+    <div class="concept-label">What Chapter 9 says (the version you'll actually use)</div>
+    <p>There are three types of managers: <strong>moral</strong> (integrity first, always), <strong>amoral</strong> (follows the law, doesn't ask if it's right), and <strong>immoral</strong> (will break rules if it's profitable). Most organizations have all three types — including OCS. The Enron executives weren't cartoonishly evil; they were amoral managers who normalized small ethical compromises until the whole thing was $74 billion of fraud. The business case for ethics isn't idealism — it's <strong>avoiding federal prison and a Wikipedia page about your downfall</strong>.</p>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-eyebrow">OCS Scenario · Ethical Standards</div>
+    <div class="scenario-title" id="eth-title"></div>
+    <div class="scenario-body" id="eth-body"></div>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin:.75rem 0 .4rem">How do you respond?</div>
+  <div id="eth-opts"></div>
+  <div class="result-callout" id="eth-result"></div>
+
+  <div class="action-wrap">
+    <div class="action-label">Your line item for the strategy email — Pillar 1: Ethical Standards</div>
+    <div class="action-prompt">Danielle asked for <strong>one specific action</strong> to ensure OCS and its employees adhere to high ethical standards. Write it like it's going in the email — because it is. She'll read this. Be specific enough that someone could implement it next quarter. "We will prioritize ethics" is not an action. An action has a what, a who, and a how.</div>
+    <div class="action-hints">
+      <div class="action-hint">What exactly will OCS do?</div>
+      <div class="action-hint">Who owns it?</div>
+      <div class="action-hint">Why is it not just a checkbox?</div>
+    </div>
+    <textarea class="action-textarea" id="action-ethics" placeholder="e.g. OCS will establish a quarterly Ethics Review Board — chaired by an independent ombudsperson, not HR — that publishes a summary of reported concerns and outcomes to all employees. Results are visible, not buried. This creates real accountability instead of a hotline nobody trusts..." oninput="actions.ethics=this.value"></textarea>
+    <div class="char-hint">Aim for 2–4 sentences. Specific beats vague every time.</div>
+  </div>
+</div>
+
+<!-- ═══════════ 3: PILLAR 2 — COMMUNITY ═══════════ -->
+<div class="screen" id="screen-3">
+  <div class="pillar-badge gold">Pillar 2 of 5 · Community Building</div>
+  <h2>OCS in the community (actually, not just on a banner)</h2>
+  <p class="lead" style="margin-bottom:1.25rem">This pillar covers charitable causes, community service, and initiatives that connect OCS to the world beyond its P&L. Danielle specifically said "community-building," not "community-adjacent marketing."</p>
+
+  <div class="concept-card gold">
+    <div class="concept-label gold">What Chapter 9 says (the version you'll actually use)</div>
+    <p>The Triple Bottom Line means profit, people, AND planet — all three matter. But CSR community investment is also where companies are most likely to fake it. <strong>"Ethics washing"</strong> — the appearance of good without substance — is increasingly easy for consumers and employees to spot. Sponsoring a gala so your logo is on a table tent is not the same as actually building community. The test: would this initiative exist if there were zero PR value? If the answer is no, it's marketing.</p>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-eyebrow">OCS Scenario · Community</div>
+    <div class="scenario-title" id="comm-title"></div>
+    <div class="scenario-body" id="comm-body"></div>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin:.75rem 0 .4rem">How do you respond?</div>
+  <div id="comm-opts"></div>
+  <div class="result-callout" id="comm-result"></div>
+
+  <div class="action-wrap" style="border-left-color:var(--gold)">
+    <div class="action-label">Your line item for the strategy email — Pillar 2: Community</div>
+    <div class="action-prompt">Danielle said "community-building initiatives." She did not say "PR adjacent charitable adjacency." Write the one specific action that goes in the email — something real, sustained, and specific to OCS. If your answer would work equally well for any company on earth, make it more specific to OCS.</div>
+    <div class="action-hints">
+      <div class="action-hint">Which community, exactly?</div>
+      <div class="action-hint">What does OCS uniquely contribute?</div>
+      <div class="action-hint">What makes it not a one-time thing?</div>
+    </div>
+    <textarea class="action-textarea" id="action-community" placeholder="e.g. OCS will launch a Skills-for-Good program — employees dedicate 8 hours per quarter to pro-bono work for local nonprofits in our areas of actual expertise. Not stuffing envelopes. Not a 5K. Real professional contribution that only OCS can offer..." oninput="actions.community=this.value" style="border-color:rgba(240,160,48,0.3)"></textarea>
+    <div class="char-hint">Aim for 2–4 sentences. Danielle will know if you phoned it in.</div>
+  </div>
+</div>
+
+<!-- ═══════════ 4: PILLAR 3 — ENVIRONMENT ═══════════ -->
+<div class="screen" id="screen-4">
+  <div class="pillar-badge green">Pillar 3 of 5 · Environmental Sustainability</div>
+  <h2>OCS and the planet (yes, this is your problem too)</h2>
+  <p class="lead" style="margin-bottom:1.25rem">This pillar covers what OCS does about its environmental footprint — waste, emissions, energy, supply chain. As a middle manager, you control more of this than you think.</p>
+
+  <div class="concept-card green">
+    <div class="concept-label green">What Chapter 9 says (the version you'll actually use)</div>
+    <p>The Triple Bottom Line: <strong>profit, people, planet</strong>. Companies like Google (100% renewable energy), Coca-Cola (recyclable packaging), and Walmart (supply chain emissions reduction) have made sustainability a competitive advantage, not just a moral obligation. The key word in Danielle's memo was "actions." An environmental pillar that says "OCS cares about the environment" is not an action. An action has a number, a deadline, and a person whose name is attached to it if it doesn't happen.</p>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-eyebrow">OCS Scenario · Environmental Sustainability</div>
+    <div class="scenario-title" id="env-title"></div>
+    <div class="scenario-body" id="env-body"></div>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin:.75rem 0 .4rem">How do you respond?</div>
+  <div id="env-opts"></div>
+  <div class="result-callout" id="env-result"></div>
+
+  <div class="action-wrap" style="border-left-color:var(--green-light)">
+    <div class="action-label">Your line item for the strategy email — Pillar 3: Environmental Sustainability</div>
+    <div class="action-prompt">One specific, measurable action for environmental sustainability. The executive team came back from a retreat with energy about this. Do not waste it with "OCS will be more green." Attach a number, a timeline, or an accountability mechanism. If it doesn't have any of those, it's a wish, not an action.</div>
+    <div class="action-hints">
+      <div class="action-hint">What gets reduced, changed, or tracked?</div>
+      <div class="action-hint">How is progress measured?</div>
+      <div class="action-hint">Who gets held accountable?</div>
+    </div>
+    <textarea class="action-textarea" id="action-environment" placeholder="e.g. OCS will conduct a full operational carbon audit by Q3 and publish the results — including the embarrassing parts — on our website, alongside a 3-year reduction target with quarterly check-ins. Unaudited sustainability claims are marketing. Audited ones are strategy..." oninput="actions.environment=this.value" style="border-color:rgba(22,163,74,0.3)"></textarea>
+    <div class="char-hint">Aim for 2–4 sentences. "We care about the planet" does not make it into Danielle's strategy doc.</div>
+  </div>
+</div>
+
+<!-- ═══════════ 5: PILLAR 4 — EMPLOYEE ═══════════ -->
+<div class="screen" id="screen-5">
+  <div class="pillar-badge orange">Pillar 4 of 5 · Employee Well-being</div>
+  <h2>The people inside OCS (a.k.a. you and your team)</h2>
+  <p class="lead" style="margin-bottom:1.25rem">This pillar is about what OCS actually does for its employees — not the ping-pong table and the motivational posters, but real support for real people. Some of those people report to you.</p>
+
+  <div class="concept-card orange">
+    <div class="concept-label" style="color:#fb923c">What Chapter 9 says (the version you'll actually use)</div>
+    <p>Employee well-being is both a CSR area and a direct business driver. Uber's leadership scandals cost them talent and market cap. Wells Fargo's toxic performance culture cost them billions in fines and a consent order that's still in effect. <strong>The business case is simple: replacing an employee costs 50–200% of their annual salary</strong>. Supporting them costs far less. As a middle manager, your team's well-being is largely your responsibility — not HR's, not Danielle's. Yours.</p>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-eyebrow">OCS Scenario · Employee Well-being</div>
+    <div class="scenario-title" id="emp-title"></div>
+    <div class="scenario-body" id="emp-body"></div>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin:.75rem 0 .4rem">How do you respond?</div>
+  <div id="emp-opts"></div>
+  <div class="result-callout" id="emp-result"></div>
+
+  <div class="action-wrap" style="border-left-color:#fb923c">
+    <div class="action-label">Your line item for the strategy email — Pillar 4: Employee Well-being</div>
+    <div class="action-prompt">One specific action to support employee well-being at OCS. Remember: Danielle found out about the employee who hadn't had a performance review in two years because she talked to them in an elevator. She's paying attention. Think beyond perks — what structurally changes life at OCS?</div>
+    <div class="action-hints">
+      <div class="action-hint">What real problem does this solve?</div>
+      <div class="action-hint">Who benefits — and are they the ones who actually need it?</div>
+      <div class="action-hint">Will it still exist in two years?</div>
+    </div>
+    <textarea class="action-textarea" id="action-employee" placeholder="e.g. OCS will institute mandatory manager-initiated well-being check-ins every 6 weeks for all direct reports — not optional, not HR-administered, done by the employee's actual manager who is accountable for following through. We track completion rates and they're included in manager performance reviews..." oninput="actions.employee=this.value" style="border-color:rgba(234,88,12,0.3)"></textarea>
+    <div class="char-hint">Aim for 2–4 sentences. A ping-pong table is not an answer.</div>
+  </div>
+</div>
+
+<!-- ═══════════ 6: PILLAR 5 — DEI ═══════════ -->
+<div class="screen" id="screen-6">
+  <div class="pillar-badge purple">Pillar 5 of 5 · Diversity, Equity &amp; Inclusion</div>
+  <h2>Who actually belongs at OCS (not just on the careers page)</h2>
+  <p class="lead" style="margin-bottom:1.25rem">This is the pillar most companies say the most about and do the least about. Danielle wants something structural — not a statement, not a stock photo, not a committee that meets quarterly and produces nothing.</p>
+
+  <div class="concept-card purple">
+    <div class="concept-label" style="color:#a78bfa">What Chapter 9 says (the version you'll actually use)</div>
+    <p>Workforce diversity is a named CSR area, but <strong>diversity ≠ equity</strong>. Diversity is who's in the room. Equity is whether the room is actually fair once they're in it. Companies like Unilever have embedded DEI into their full supply chains — not just their hiring pages. The trap: performative DEI. Adding a diversity statement to the footer, posting a photo with a sunflower emoji, or launching a committee with no budget is not an action. Danielle used the word "Actions" five times in her email. She counted.</p>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-eyebrow">OCS Scenario · DEI</div>
+    <div class="scenario-title" id="dei-title"></div>
+    <div class="scenario-body" id="dei-body"></div>
+  </div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin:.75rem 0 .4rem">How do you respond?</div>
+  <div id="dei-opts"></div>
+  <div class="result-callout" id="dei-result"></div>
+
+  <div class="action-wrap" style="border-left-color:#a78bfa">
+    <div class="action-label">Your line item for the strategy email — Pillar 5: DEI</div>
+    <div class="action-prompt">One specific action to support and enhance DEI at OCS. Danielle wants this to set OCS apart. "We are committed to DEI" is a sentence, not a strategy. What changes structurally — in hiring, in promotion, in how decisions get made? What would make someone say "huh, OCS actually did something"?</div>
+    <div class="action-hints">
+      <div class="action-hint">Process change, not just intention</div>
+      <div class="action-hint">Equity guaranteed, not just diversity counted</div>
+      <div class="action-hint">How will you know it's working?</div>
+    </div>
+    <textarea class="action-textarea" id="action-dei" placeholder="e.g. OCS will publish annual pay equity data by role, level, gender, and race — not buried in an ESG appendix, visible on our website. Any gap above 5% triggers an automatic 90-day remediation review. Transparency creates accountability. Vague commitments create nothing..." oninput="actions.dei=this.value" style="border-color:rgba(139,92,246,0.3)"></textarea>
+    <div class="char-hint">Aim for 2–4 sentences. "OCS values diversity" does not make the cut.</div>
+  </div>
+</div>
+
+<!-- ═══════════ 7: STRATEGY BOARD ═══════════ -->
+<div class="screen" id="screen-7">
+  <div class="phase-tag">Phase 7 — Strategy Review</div>
+  <h2>This is what you're sending Danielle</h2>
+  <p class="lead" style="margin-bottom:1.5rem">All five proposals in one place. Read them the way she will — as a complete strategy, not five separate answers. Are they specific? Innovative? Would they actually differentiate OCS? Check each one honestly before you submit.</p>
+
+  <div class="strategy-grid" id="strategy-grid"></div>
+
+  <div class="info-box" style="margin-top:0">
+    <strong style="color:var(--teal-light);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em">Danielle's three criteria (from the brief)</strong><br>
+    ✓ <strong>Specific</strong> — specific enough that someone could actually implement it next quarter, not "we will invest in our community"<br>
+    ✓ <strong>Innovative</strong> — not just what every company does; genuinely creative, something that would make a competitor say "why didn't we do that"<br>
+    ✓ <strong>Differentiating</strong> — would help OCS stand out as an ethical and responsible company, not just blend into the CSR wallpaper
+  </div>
+</div>
+
+<!-- ═══════════ 8: DEBRIEF ═══════════ -->
+<div class="screen" id="screen-8">
+  <div class="phase-tag">Debrief — Strategy Submitted</div>
+  <h2>Danielle has read your email.</h2>
+  <p class="lead" style="margin-bottom:1.75rem">She has thoughts. Some of them are complimentary. Here's what you actually built — and what the real-world version of every scenario you just navigated looks like.</p>
+
+  <div class="debrief-card">
+    <h3>The concepts you applied (whether you realized it or not)</h3>
+    <div class="debrief-row"><div class="debrief-icon">✓</div><div><strong>Ethical frameworks</strong> — universalism, relativism, and the gray zone where most of your actual career will live</div></div>
+    <div class="debrief-row"><div class="debrief-icon">✓</div><div><strong>Three types of managers</strong> — moral, amoral, and immoral. Most organizations are full of amoral ones. They're not villains — they just stopped asking "is this right?" and only ask "is this allowed?"</div></div>
+    <div class="debrief-row"><div class="debrief-icon">✓</div><div><strong>Triple Bottom Line</strong> — profit, people, planet. In that order of how most companies actually prioritize them. In reverse order of what a real CSR strategy has to fight for.</div></div>
+    <div class="debrief-row"><div class="debrief-icon">✓</div><div><strong>Ethics washing vs. authentic CSR</strong> — if your action would exist without any PR value, it's real. If it wouldn't, it's a logo on a banner. Danielle can tell the difference.</div></div>
+    <div class="debrief-row"><div class="debrief-icon">✓</div><div><strong>Specific beats vague</strong> — "We will invest in our community" is not an action. An action has a what, a who, a timeline, and someone who gets held accountable if it doesn't happen.</div></div>
+    <div class="debrief-row" style="border-bottom:none"><div class="debrief-icon">✓</div><div><strong>Middle management is where strategy meets reality</strong> — Danielle's retreat produced five pillars. You produced five actions. That's the job. Nobody at the executive level is going to do it for you.</div></div>
+  </div>
+
+  <div class="debrief-card">
+    <h3>Real companies that made the calls you just simulated</h3>
+    <div class="examples-grid">
+      <div class="example-item"><div class="ex-label">Enron (the blueprint for wrong)</div><div class="ex-val">Amoral culture + normalized small workarounds = $74B in fraud, 24 years in prison, a Wikipedia page nobody wants</div></div>
+      <div class="example-item"><div class="ex-label">J&J Tylenol Recall</div><div class="ex-val">Recalled 31M bottles, took the $100M hit, communicated openly. Regained full market share within a year.</div></div>
+      <div class="example-item"><div class="ex-label">Patagonia</div><div class="ex-val">Ethical sourcing and environmental commitment as the actual company identity — not a pillar, the whole thing</div></div>
+      <div class="example-item"><div class="ex-label">Unilever</div><div class="ex-val">Sustainability, DEI, and fair wages embedded across the full supply chain. Not the press release — the operations.</div></div>
+      <div class="example-item"><div class="ex-label">Wells Fargo</div><div class="ex-val">Financial targets drove fake account creation at scale. $3B in fines and the definitive case study in amoral culture.</div></div>
+      <div class="example-item"><div class="ex-label">Volkswagen Emissions</div><div class="ex-val">Deliberately programmed cars to cheat tests. $30B in penalties. Immoral management, documented in code.</div></div>
+    </div>
+  </div>
+
+  <div class="closing-box">
+    <p>The executive brief started with: <em>"Notice the first word in each of those statements: Actions."</em><br><br>
+    Not intentions. Not values. Not a very sincere paragraph in the annual report. Actions.<br><br>
+    <strong style="color:var(--teal-light)">"A well-run business must have high and consistent standards of ethics." — Richard Branson</strong><br><br>
+    High and consistent. Both words matter. The consistent part is where middle managers live.</p>
+  </div>
+
+  <button class="download-btn" onclick="downloadPDF()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download OCS Strategy Dossier (PDF)
+  </button>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer-nav">
+  <div class="nav-info" id="nav-info"><span>Step 1</span> of 9</div>
+  <div class="nav-btns">
+    <button class="btn" id="btn-back" onclick="go(-1)" disabled>Back</button>
+    <button class="btn primary" id="btn-next" onclick="go(1)">Next</button>
+  </div>
+</div>
+
+<script>
+const TOTAL=9;
+const NAMES=['Team Setup','Ethics Foundation Scan','Pillar 1: Ethical Standards','Pillar 2: Community','Pillar 3: Environment','Pillar 4: Employee Well-being','Pillar 5: DEI','Strategy Board','Debrief'];
+
+const ORGS=[
+  {code:'OCS-Tech',name:'Enterprise Software',color:'#0ea5c8'},
+  {code:'OCS-Mfg',name:'Precision Manufacturing',color:'#f0a030'},
+  {code:'OCS-Retail',name:'Lifestyle Consumer Brand',color:'#22c55e'},
+  {code:'OCS-Services',name:'Professional Services',color:'#a78bfa'},
+];
+
+// Scenario data per pillar, per org [0-3]
+const SCENARIOS={
+  ethics:[
+    {title:'The VP wants you to sign off on a workaround',body:'Your VP of Sales wants to backdate a client contract by two weeks to hit Q3 revenue targets. "The deal is verbally agreed — we\'re just formalizing the paperwork," he says. Your signature is needed to proceed. This is how OCS Tech\'s fictional Q3 starts looking a lot like Enron.',
+     opts:[
+      {l:'A',t:'Sign it — the deal is basically done anyway',b:'You tell yourself the revenue is real and you\'re just adjusting the paperwork. Jeffrey Skilling said something similar. He got 24 years.',score:0,type:'bad',result:'This is how Enron started — executives normalizing small ethical workarounds until the whole company was built on fraud. You\'ve backdated a financial document. Congratulations on your Sarbanes-Oxley violation.'},
+      {l:'B',t:'Refuse, escalate to legal, and document everything in writing',b:'You halt the process, loop in legal, and put the request on record. The VP is furious. The Q3 number takes a hit. Your integrity remains intact.',score:20,type:'good',result:'Moral manager behavior. A moral manager does the right thing even when it\'s expensive. The Sarbanes-Oxley Act exists precisely because enough people in enough conference rooms made the opposite call.'},
+      {l:'C',t:'Don\'t sign — but let it quietly die without reporting it',b:'You protect yourself personally without addressing the root problem. The VP will find someone less careful next quarter.',score:8,type:'warn',result:'Amoral: you avoid personal liability but leave the culture intact. Not signing is right. Not reporting ensures this happens again.'},
+      {l:'D',t:'Suggest forward-dating it to next week instead — technically that\'s not backdating',b:'A creative reframing that somehow makes the legal situation worse. This is not a loophole. This is a different crime.',score:0,type:'bad',result:'This is not better. This is a different violation. Please close your laptop and re-read Chapter 9 with your eyes open.'},
+     ]},
+    {title:'Your supplier has been overbilling — and your plant manager wants to let it go',body:'Procurement flagged it: a key supplier overbilled OCS $40,000 across six invoices. You bring it to your plant manager, who says: "We need them for the next contract cycle. Raising this will sour the relationship. Just let it go." He says it like it\'s the obvious answer.',
+     opts:[
+      {l:'A',t:'Let it go — the supplier relationship matters more than $40K right now',b:'You absorb $40,000 in fraudulent billing to preserve a relationship with a vendor who is already comfortable stealing from you. Expect the pattern to continue.',score:0,type:'bad',result:'Tolerating vendor fraud is its own ethical violation. One overlooked $40K becomes normalized. The next invoice will be interesting.'},
+      {l:'B',t:'Document it formally and escalate through finance and compliance',b:'You report the discrepancy through proper channels. The supplier relationship may get complicated. OCS\'s financial integrity doesn\'t.',score:20,type:'good',result:'Correct. Moral managers act on what is right even when it is inconvenient. Documented discrepancies also protect you personally when this surfaces later — and it will.'},
+      {l:'C',t:'Raise it quietly with the supplier and ask for a credit on the next invoice — no formal record',b:'You recover the money informally without a paper trail. The supplier who felt comfortable overbilling you remains entirely unaddressed.',score:8,type:'warn',result:'Immediate problem solved; systemic problem untouched. Informal resolution without documentation is how small issues become large ones.'},
+      {l:'D',t:'Invoice the supplier back for your "time, stress, and inconvenience" in discovering this',b:'A bold and completely unenforceable power move. The supplier is not legally required to accept your emotional damage invoice. The $40K problem remains.',score:0,type:'bad',result:'Not how procurement works. Not how anything works. You now have two problems instead of one.'},
+     ]},
+    {title:'Your PM wants to ship a competitor\'s workflow as OCS\'s own',body:'A competitor launched a customer retention workflow that\'s genuinely impressive. Your product manager reverse-engineered it from public demos and wants to implement it directly. "They can\'t prove we copied it," she says — which is the kind of sentence that tends to appear in depositions later.',
+     opts:[
+      {l:'A',t:'Approve it — it\'s derived from publicly available information',b:'"Can\'t prove it" is not an ethical standard. It is the floor of the legal standard, which is already below the ethical one.',score:0,type:'bad',result:'Amoral manager reasoning. This isn\'t about whether you\'ll get caught — it\'s about what OCS is. Replicating protected work regardless of enforceability is unethical.'},
+      {l:'B',t:'Use it as competitive intelligence — require your team to design an original version inspired by the insight',b:'You acknowledge the competitive signal but require originality. OCS owns the output and carries zero legal exposure.',score:20,type:'good',result:'Correct. Using ideas as inspiration while producing original work is standard practice. You own it, it\'s better, and nobody\'s lawyers are involved.'},
+      {l:'C',t:'Ask legal if it\'s technically permissible — implement if they say yes',b:'Legal review is better than nothing. But "our lawyers said we could" is not a CSR strategy. Moral managers hold themselves to a higher bar than legal clearance.',score:8,type:'warn',result:'Safer legally. Still ethically gray. "Can\'t get sued for it" and "this is the right thing to do" are different sentences.'},
+      {l:'D',t:'Post about it on LinkedIn before the competitor can — establish the narrative first',b:'You have just publicly announced that OCS copied a competitor\'s proprietary work on a professional networking platform. Their legal team found it very useful.',score:0,type:'bad',result:'This is not a defense. This is evidence. The competitor\'s lawyers are screenshot-ing this right now.'},
+     ]},
+    {title:'Your consultant submitted 60 hours for work that took 38',body:'One of your senior consultants turned in a timesheet with 60 hours billed for a deliverable you watched take 38. His explanation: "The client budgeted for 60 hours and expected it to take this long. They won\'t notice." The client trusts OCS with their most sensitive operational data.',
+     opts:[
+      {l:'A',t:'Approve the timesheet — the client budgeted for it and it\'s done',b:'You\'ve just approved a $22,000 fraudulent billing. This is exactly how Wells Fargo\'s fake accounts scandal started: one small dishonest act, quietly normalized.',score:0,type:'bad',result:'Immoral manager behavior. Billing for hours not worked is fraud, regardless of whether the client notices. You\'ve now created a culture where padding is standard practice.'},
+      {l:'B',t:'Reject the timesheet — OCS bills for 38 hours, period',b:'You require accurate billing even if it comes in under the client\'s budget expectation. The client learns OCS is the firm that doesn\'t bill for time it didn\'t use.',score:20,type:'good',result:'J&J Tylenol playbook: integrity over short-term financial optimization. A client who discovers you underbilled them trusts you for decades. A client who discovers you overbilled them ends the relationship and tells everyone.'},
+      {l:'C',t:'Ask him to revise the hours down to something "more defensible" — like 48',b:'You\'ve negotiated the level of fraud rather than ending it. 48 fraudulent hours is still fraud. You\'ve just made it slightly smaller.',score:8,type:'warn',result:'Amoral: the problem is smaller but not solved. A moral manager ends the behavior — doesn\'t haggle over the magnitude.'},
+      {l:'D',t:'Counter-bill the client for 75 hours since their "unclear requirements" caused additional stress',b:'You are now billing the client more than the consultant even asked for — for a project that took 38 hours. This is impressive in all the wrong ways.',score:0,type:'bad',result:'You have made this situation three times worse. Please close the billing system immediately.'},
+     ]},
+  ],
+  community:[
+    {title:'$20K community budget — conference sponsorship or coding bootcamp pipeline?',body:'You manage OCS-Tech\'s $20,000 community investment budget for the year. Option 1: Sponsor a high-profile downtown tech conference — logo placement, speaking slot, lots of photos for the annual report. Option 2: Partner with three underfunded local coding bootcamps to build a paid internship pipeline. Less visibility. Deeper impact.',
+     opts:[
+      {l:'A',t:'Sponsor the conference — clear visibility, measurable PR value',b:'Your logo is on a banner at an event full of people who already have jobs in tech. This is ethics washing with a nice canapé spread.',score:5,type:'warn',result:'The triple bottom line asks who actually benefits. Sponsoring a conference that serves already-employed tech professionals is not community building. It\'s marketing with a charitable tax designation.'},
+      {l:'B',t:'Fund the internship pipeline — less visible, genuinely transformative',b:'You invest in building actual opportunity for people who need it. The ROI is harder to photograph for the annual report but the community actually changes.',score:20,type:'good',result:'Authentic CSR. This is the Unilever model — impact embedded into operations rather than a branding exercise. When someone asks what OCS did for the community, you have a real answer.'},
+      {l:'C',t:'Split it — $10K to the conference, $10K to the bootcamps',b:'You get a corner-of-the-banner sponsorship and fund fewer interns. You\'ve diluted both outcomes while telling yourself you did everything.',score:10,type:'warn',result:'Splitting the budget is often a way of avoiding the harder choice. Focused investment produces more measurable community value than spreading thin across two different goals.'},
+      {l:'D',t:'Sponsor a yacht race — extremely community',b:'Nothing brings a community together like watching wealthy people sail expensive boats. The coding bootcamp students will surely appreciate the gesture.',score:0,type:'bad',result:'This is not community investment. This is a boat party. Danielle will not be pleased.'},
+     ]},
+    {title:'A nonprofit asks for a sponsorship — your CMO sees a photo op, your ops head sees a kitchen',body:'A nonprofit serving unhoused residents near your OCS-Mfg plant asks you to sponsor their annual fundraiser ($8,000). Your CMO\'s reaction: "Great optics — our plant is literally in that neighborhood." Your head of operations says: "We should also offer them our facility for their weekend meal prep program — that kitchen sits empty every Saturday."',
+     opts:[
+      {l:'A',t:'Fund the sponsorship — write the check, get the banner, keep it clean and transactional',b:'OCS is now a checkbook with a logo. The neighborhood sees exactly what this is.',score:5,type:'warn',result:'Ethics washing in motion. Transactional community investment that exists primarily for marketing purposes is increasingly transparent. The nonprofit is grateful for the money. Nobody is confused about why you gave it.'},
+      {l:'B',t:'Do both — fund the event AND open the kitchen for meal prep on weekends',b:'You combine financial support with genuine operational contribution. OCS becomes part of the community\'s infrastructure, not just its donor list.',score:20,type:'good',result:'Authentic community building. Contributing something you uniquely have — a facility that sits empty — alongside the check creates real CSR value. This is what "actions" looks like.'},
+      {l:'C',t:'Skip the event but offer the kitchen — you don\'t want it to look like a PR move',b:'The kitchen contribution is real and valuable. Declining the financial support to appear purer about your motives is overcorrecting into unhelpfulness.',score:10,type:'warn',result:'Good instinct about authenticity; incomplete execution. Community organizations need both facilities and funds. Doing both is stronger than either alone.'},
+      {l:'D',t:'Send one intern in a branded polo with a banner that says "OCS Cares"',b:'The intern is confused. The nonprofit is confused. The banner is spelled wrong. Nobody wins.',score:0,type:'bad',result:'This is the minimum viable ethics washing maneuver and it does not clear the bar. Please try again.'},
+     ]},
+    {title:'Your customers want OCS to take a stand on affordable housing — your CFO wants you not to',body:'A community organization in your primary market asks OCS-Retail to publicly endorse their affordable housing initiative and organize a volunteer day. Your marketing team is genuinely excited. Your CFO says: "Political adjacency is a risk. Some customers won\'t like it." Your brand values card, which is framed on the wall in the break room, says "community first."',
+     opts:[
+      {l:'A',t:'Decline — too politically complex, not worth the backlash',b:'Your brand values card says "community first." You just tested it. This is the definition of ethics washing — values that evaporate the moment they cost something.',score:0,type:'bad',result:'Declaring values and retreating when they require action is not a strategy. It is a reputation problem. Consumers notice when lifestyle brands fold under mild pressure.'},
+      {l:'B',t:'Endorse, organize the volunteer day, and communicate why it aligns with OCS values',b:'You act on what your brand actually says. The communication anchors in community impact and brand values — not political positioning.',score:20,type:'good',result:'Authentic CSR requires consistency between stated values and actual decisions. A lifestyle brand whose community pillar evaporates the first time it\'s tested is not credible. This is the call.'},
+      {l:'C',t:'Organize the volunteer day without the formal endorsement',b:'You participate meaningfully without making the public statement. The community benefits; the controversy is reduced. A reasonable compromise if the participation is genuine.',score:12,type:'warn',result:'Reasonably authentic. The volunteer commitment is real. The absent endorsement is a compromise, but not a cop-out — as long as you\'re actually showing up, not just declining to show up publicly.'},
+      {l:'D',t:'Quote-tweet the housing article with a sunflower emoji and call it brand alignment',b:'A sunflower emoji on a retweet is not a community initiative. This is the exact definition of ethics washing and it took you four seconds.',score:0,type:'bad',result:'Danielle specifically said "actions." A tweet does not count. Try again.'},
+     ]},
+    {title:'Your biggest client wants you to blow off a charity event you already committed to',body:'OCS-Services committed three months ago to sponsoring a local youth leadership event: $5,000 and five employees volunteering for the day. The week before the event, your largest enterprise client requests an all-hands meeting on the same day. Your account manager\'s position: "This client is 30% of our revenue. We have to go."',
+     opts:[
+      {l:'A',t:'Cancel the community commitment — revenue comes first, full stop',b:'You abandon a commitment OCS made. The nonprofit has an empty table. Five employees who planned to volunteer are told their time doesn\'t matter. The client learns OCS is easy to redirect.',score:0,type:'bad',result:'Amoral manager response. Following business logic while ignoring ethical obligations is the definition of amoral. OCS made a commitment. Breaking it has consequences that outlast this quarter.'},
+      {l:'B',t:'Send the full team to the community event and propose rescheduling to the client',b:'You honor your commitment and communicate professionally with the client. The client learns that OCS keeps its word. Even when inconvenient.',score:20,type:'good',result:'Proactive integrity. Clients who would penalize you for honoring a charitable commitment are worth examining. You\'ve also demonstrated to your team that when OCS says it will do something, it does it.'},
+      {l:'C',t:'Split the team — reduced presence at both events',b:'You partially honor both obligations and fully satisfy neither. The nonprofit gets a smaller team; the client meeting is understaffed. You\'ve signaled that OCS\'s commitments are negotiable.',score:8,type:'warn',result:'Better than full abandonment but sets a bad precedent. Next time a client applies pressure, everyone already knows OCS will fold partially.'},
+      {l:'D',t:'Cancel both and spend the day reorganizing your Outlook folders',b:'You have now disappointed a nonprofit, annoyed a major client, and produced a very organized inbox. This is not what Danielle had in mind.',score:0,type:'bad',result:'Both obligations are now unmet and you\'ve created two separate problems out of one manageable situation. Impressive efficiency in the wrong direction.'},
+     ]},
+  ],
+  environment:[
+    {title:'Your IT team found a cheaper server provider — it runs entirely on coal',body:'OCS-Tech\'s IT team found a cloud provider that\'s 28% cheaper than your current one. Catch: they run exclusively on coal-powered data centers. Your current provider is 80% renewable. Switching saves OCS $180,000/year and adds roughly 340 metric tons of carbon emissions annually.',
+     opts:[
+      {l:'A',t:'Switch — use the savings to fund a "sustainability initiative" later',b:'You increase OCS\'s actual carbon footprint by 340 metric tons per year in exchange for a theoretical fund that may or may not materialize. The emissions are immediate. The fund is abstract.',score:0,type:'bad',result:'Environmental rationalization. You cannot offset a concrete emissions increase with a hypothetical sustainability investment. The Triple Bottom Line doesn\'t work as a futures market.'},
+      {l:'B',t:'Stay with the renewable provider — document the environmental rationale for the cost premium',b:'You absorb the higher cost and create a clear internal precedent: environmental performance is a vendor selection criterion at OCS.',score:20,type:'good',result:'Correct. Google\'s renewable energy commitment required accepting cost premiums. The long-term brand and operational benefit of environmental consistency is worth $180K/year.'},
+      {l:'C',t:'Give the current provider 90 days to match the price before switching',b:'You use the competitive pressure to negotiate. If they match within reason, OCS keeps the environmental performance and the cost savings. Only a problem if you commit to switching regardless.',score:15,type:'warn',result:'Smart procurement. Using leverage to achieve both economic and environmental goals is good strategy — as long as the environmental standard isn\'t quietly dropped when the negotiation fails.'},
+      {l:'D',t:'Buy a tree. Name it OCS. Post about it on Instagram. Done.',b:'OCS now has a tree. The 340 metric tons of annual carbon emissions have not noticed. The tree is not going to cover this.',score:0,type:'bad',result:'One tree absorbs roughly 50 lbs of CO2 per year. You are proposing to offset 750,000 lbs of emissions with one Instagram post. This is not a sustainability strategy.'},
+     ]},
+    {title:'A greener supplier just appeared — but they\'re 18 months old and untested',body:'OCS-Mfg\'s procurement team found a materials supplier using 60% recycled inputs at 12% less than your current supplier. The problem: they\'ve been operating for 18 months and have never handled a client at OCS\'s volume. Your operations VP is genuinely nervous about supply chain stability.',
+     opts:[
+      {l:'A',t:'Stick with the proven supplier — supply chain stability beats environmental brownie points',b:'The instinct to protect operations is valid. The framing of "brownie points" reveals a culture where sustainability is not a real strategic priority.',score:5,type:'warn',result:'Risk management is legitimate. Dismissing environmental value as "brownie points" is not. It signals exactly the kind of culture that produces ethics washing — sustainability is fine until it costs anything.'},
+      {l:'B',t:'Run a 90-day pilot with the new supplier on one lower-volume product line',b:'You test at manageable scale, gather real performance data, and build toward a decision based on evidence rather than assumption.',score:20,type:'good',result:'This is how IKEA approached responsible sourcing — phased, evidence-based, committed to progress without operational recklessness. This is good strategy, not just good ethics.'},
+      {l:'C',t:'Move all volume to the new supplier immediately to fully capture the sustainability upside',b:'You maximize the environmental gain and accept full supply chain exposure. A six-week production halt at OCS scale could cost more than years of environmental savings.',score:5,type:'warn',result:'The intent is right; the execution is reckless. Phased transitions exist for a reason. Bold ≠ smart.'},
+      {l:'D',t:'Ask the sustainable supplier if they\'d consider being slightly less sustainable in exchange for the volume',b:'You have asked a company to compromise its core value proposition so you can feel less pressure to commit to it. This is a fascinating negotiation tactic.',score:0,type:'bad',result:'This is not how any of this works. The supplier\'s sustainability is the reason you\'re talking to them. This conversation is not going well.'},
+     ]},
+    {title:'Your packaging generates 40% of OCS-Retail\'s plastic waste and customers are done with it',body:'An audit shows 40% of your fulfillment plastic could be eliminated by switching to molded pulp packaging — at $0.23 more per unit. You ship 800,000 units/year. That\'s $184,000 in added annual cost. Your customer satisfaction surveys show packaging waste is the #1 complaint from your most loyal, highest-LTV customers.',
+     opts:[
+      {l:'A',t:'Maintain current packaging — $184K is too much to absorb right now',b:'You protect this quarter\'s margin at the cost of alienating your most loyal customers. These are the customers who drive your brand\'s organic reach.',score:0,type:'bad',result:'Short-sighted. Coca-Cola accepted similar cost pressures to commit to 100% recyclable packaging because consumer trust in lifestyle brands is worth more than short-term margin protection.'},
+      {l:'B',t:'Switch to molded pulp and communicate it as a values-driven decision',b:'You absorb the cost increase and turn it into a brand asset. Your most environmentally conscious customers — your highest-LTV segment — are rewarded and amplified.',score:20,type:'good',result:'Correct. The combination of genuine environmental progress and honest customer communication is the Triple Bottom Line in action. Walmart did this at scale across their entire supply chain.'},
+      {l:'C',t:'Switch packaging for premium SKUs only — test customer response before full rollout',b:'You test the economics at lower scale before full commitment. Reasonable risk management — as long as the test doesn\'t become a permanent deferral.',score:12,type:'warn',result:'Pragmatic phasing is fine. The question is whether OCS sets a firm date for full rollout regardless of test outcomes, or lets "we\'re testing it" become the permanent answer.'},
+      {l:'D',t:'Rebrand the plastic as "heritage protective materials" and raise the price $4',b:'You\'ve addressed the packaging problem by naming it differently and charging more for it. The plastic is the same. The customer complaints will not be.',score:0,type:'bad',result:'This is the worst possible response to a genuine environmental concern. It is also not the kind of innovation Danielle had in mind.'},
+     ]},
+    {title:'You\'re printing 400-page quarterly reports that three clients already asked you to stop',body:'OCS-Services prints 400-page quarterly reports for 23 enterprise clients — a holdover from contracts signed before anyone involved had a smartphone. This generates roughly 8 tons of paper annually. Three clients have asked for digital delivery. Going fully digital saves $67,000/year. Your senior partner\'s take: "Big clients expect printed reports. It\'s a trust signal."',
+     opts:[
+      {l:'A',t:'Maintain printed reports — the senior partner knows the relationships best',b:'Three clients asked for digital. The senior partner says they all want print. One of these data points is actual evidence.',score:0,type:'bad',result:'You\'ve deferred to assumption over evidence — and used that deference to justify environmental waste. 8 tons of paper annually for a "trust signal" no client asked for is indefensible.'},
+      {l:'B',t:'Default to digital — premium print available on request for the handful who actually want it',b:'You modernize the default, save $67K, eliminate 8 tons of paper, and give the senior partner a face-saving opt-out for his specific clients.',score:20,type:'good',result:'Excellent. You\'ve reduced waste, cut costs, responded to what clients actually asked for, and managed internal resistance gracefully. This is proactive sustainability strategy.'},
+      {l:'C',t:'Survey all clients formally before making any change',b:'Evidence-based decision-making is good. The risk: survey results will be weaponized by the partner to stall. You already have three clients on record asking for digital. That\'s data.',score:10,type:'warn',result:'Don\'t let a survey process become a delay tactic. If the survey reveals a genuine client preference for print, honor it. If not, move.'},
+      {l:'D',t:'Print everything in a smaller font to technically use less paper per report',b:'You\'ve reduced paper consumption by approximately 3% while maintaining 97% of the environmental problem. The senior partner is satisfied. No one else is.',score:0,type:'bad',result:'This is not a sustainability strategy. This is a font choice. Please try again.'},
+     ]},
+  ],
+  employee:[
+    {title:'Maya has 47 days of unused PTO, hasn\'t taken a vacation in two years, and is visibly cracking',body:'Maya is your best engineer. She\'s been covering for a colleague on leave and simultaneously leading a major product launch for five months. She hasn\'t said a word. But she\'s arrived late three times, missed two all-hands, and her last project came in a week behind her usual pace. She has 47 days of PTO and has never once taken a vacation in two years at OCS.',
+     opts:[
+      {l:'A',t:'Say nothing — she\'s still delivering and you don\'t want to make her feel watched',b:'You observe burnout indicators in real time and choose not to act. This is the management equivalent of watching a warning light and unplugging the dashboard.',score:0,type:'bad',result:'This is how the Uber culture problems started — ignoring well-being signals until they became crises. Maya will eventually leave, break down, or both. You have chosen a third option: waiting.'},
+      {l:'B',t:'Schedule a 1:1, name what you\'re seeing, require two weeks off, and arrange coverage',b:'You see it, name it, and take structural action. You don\'t wait for Maya to ask for help. You make it impossible for her to feel like she can\'t.',score:20,type:'good',result:'Moral manager behavior. Burnout reduces productivity, increases turnover, and creates legal exposure. Acting before the breaking point is both ethical and good business. Replacing Maya costs 50–200% of her annual salary.'},
+      {l:'C',t:'Send a message saying "take care of yourself" and mention she could use PTO whenever',b:'You\'ve signaled awareness while leaving the entire structural burden on the person who is already overloaded. Maya knows PTO exists. She needs permission and coverage, not a suggestion.',score:5,type:'warn',result:'Performative care. Well-being culture requires managers to act. "You could use PTO if you want" puts the responsibility back on the person least positioned to claim it.'},
+      {l:'D',t:'Forward her a motivational quote and a $10 Dunkin\' gift card',b:'Maya has been covering two roles for five months without a single day off. She now has a small coffee. The problem remains.',score:0,type:'bad',result:'This is not employee well-being. This is a beverage and a Pinterest board. The burnout is still happening.'},
+     ]},
+    {title:'Darius is carrying Jordan\'s work — and Jordan is buddies with the CFO',body:'Darius is your highest performer. You find out through a peer that he\'s been quietly correcting and completing work for Jordan, a teammate who\'s missed three deadlines this quarter. Jordan\'s work is in the record as delivered on time. Jordan is socially close to the CFO. Darius hasn\'t complained to you once.',
+     opts:[
+      {l:'A',t:'Do nothing — address it at the next formal performance cycle',b:'You allow a high performer to absorb a colleague\'s failures while that colleague gets credit. This is an equity failure and a retention risk. Darius is updating his LinkedIn right now.',score:0,type:'bad',result:'Waiting for "the next cycle" while someone is actively being disadvantaged is avoidance, not management. Darius will leave. Jordan will repeat the pattern. The CFO connection will make it worse next time.'},
+      {l:'B',t:'Acknowledge Darius directly and formally address Jordan\'s performance — CFO proximity irrelevant',b:'You see what actually happened and act on it. Darius gets recognized. Jordan gets held accountable through proper channels. The CFO connection does not factor into your decision.',score:20,type:'good',result:'Moral manager behavior. Employee well-being includes fairness for high performers, not just support for struggling ones. Not letting social capital shield underperformance is what integrity looks like from the middle.'},
+      {l:'C',t:'Talk to Jordan privately and informally about the pattern',b:'You address the behavior informally. Jordan may adjust. But Darius still hasn\'t been acknowledged and the record still shows Jordan\'s name on Darius\'s work.',score:8,type:'warn',result:'A start, but incomplete. Darius deserves explicit recognition and the record deserves correction. An informal conversation with Jordan fixes tomorrow\'s behavior without acknowledging today\'s injustice.'},
+      {l:'D',t:'Give Jordan a fancy new title like "Senior Solutions Architect" so he feels too important to miss deadlines',b:'Jordan now has a prestigious title, three missed deadlines, and Darius\'s completed work in his record. The title has not fixed anything.',score:0,type:'bad',result:'This is a creative approach to management that has never worked. Darius is leaving. Jordan is confused by the promotion. The problem is worse.'},
+     ]},
+    {title:'Priya is interviewing elsewhere and you know exactly why',body:'A confidential source tells you that Priya, your best team lead, has had three external interviews in the past month. Priya has an exceptional track record, was passed over for promotion six months ago with no explanation, and has quietly been doing the work of two roles. She hasn\'t said a word to you directly.',
+     opts:[
+      {l:'A',t:'Wait — if she leaves, that\'s her choice and you\'ll backfill when it happens',b:'You accept preventable turnover as inevitable. Replacing Priya will cost 50–200% of her annual salary, months of productivity, and institutional knowledge that can\'t be documented.',score:0,type:'bad',result:'Both a well-being failure and a business failure. Employee well-being includes career development and recognition. Watching a strong employee disengage without taking action is a failure of management.'},
+      {l:'B',t:'Schedule a direct career conversation with Priya — acknowledge the promotion gap honestly, discuss a real path forward, address the workload',b:'You take initiative before she\'s already gone. You don\'t pretend you don\'t know why she\'s frustrated. You have the hard conversation now.',score:20,type:'good',result:'Correct. Proactive retention is the well-being strategy. The promotion conversation that should have happened six months ago needs to happen now — with honesty, not promises you can\'t keep.'},
+      {l:'C',t:'Give Priya a small raise without discussing the promotion or workload',b:'Money without the harder conversation rarely fixes a values problem. If Priya is interviewing because she feels overlooked and stalled, a raise without acknowledgment communicates that you\'ve noticed the symptom but not the cause.',score:5,type:'warn',result:'Compensation is a bandage. The wound is recognition, trajectory, and fairness. Address those or the search continues.'},
+      {l:'D',t:'Like her LinkedIn post when she announces her new job and wish her well in the comments',b:'The outcome you were trying to avoid has occurred. Your gracious public response will not recover the situation.',score:0,type:'bad',result:'You had multiple opportunities to intervene and chose none of them. Priya is gone. Your comment said "Congrats! You\'ll be missed! 🌟" It did not help.'},
+     ]},
+    {title:'A "deep work" policy would help your team — but your biggest client schedules 7:30am calls',body:'Your OCS-Services team has formally requested a firm-wide deep work policy: no internal meetings before 10am, no client calls after 4pm. The research backing this is solid. One major enterprise client schedules 7:30am briefings every Tuesday and expects same-day responses to 5pm emails. Your account manager says we absolutely cannot enforce this policy for that account.',
+     opts:[
+      {l:'A',t:'Carve out an exception for this client — the policy applies everywhere else',b:'You\'ve communicated to your entire team that well-being policies are negotiable the moment a client applies pressure. Everyone heard that. They\'ll remember it.',score:0,type:'bad',result:'A policy that evaporates when a client asks is not a policy. It is a statement. Your employees will know which client owns their time regardless of what OCS formally claims.'},
+      {l:'B',t:'Enforce the policy firm-wide and work with the client to negotiate workable alternatives',b:'You defend the well-being policy by reshaping the working relationship rather than folding. Most clients accommodate reasonable professional boundaries when asked directly.',score:20,type:'good',result:'Correct. A professional services firm that can\'t hold reasonable time boundaries with clients cannot build a genuine well-being culture. Clients who respect OCS also respect OCS\'s people.'},
+      {l:'C',t:'Make the policy voluntary for client-facing teams',b:'You gut the policy for the people who need it most. Client-facing roles carry the highest well-being risk. A voluntary policy in a high-pressure environment is taken up by exactly no one.',score:5,type:'warn',result:'Voluntary well-being policies in client-facing environments are not taken up by the people under the most pressure. This is the inverse of what the policy was supposed to do.'},
+      {l:'D',t:'Block the client\'s number from 4:01pm onwards and let the account manager deal with it',b:'You have escalated a scheduling negotiation into a client relationship crisis. The account manager is not having a good day.',score:0,type:'bad',result:'This is not a communications boundary. This is an ambush. The client will notice. The account manager will notice. Danielle will notice.'},
+     ]},
+  ],
+  dei:[
+    {title:'The hiring committee is gravitating toward "the safe choice" — who happens to look like everyone else',body:'OCS-Tech is hiring a Senior Product Manager. Candidate A: 8 years B2B SaaS, CEO referral, strong technical match, fits the existing team profile perfectly. Candidate B: 6 years B2B SaaS plus 4 years in civic tech, brings a user research background your team genuinely lacks, from an underrepresented background. The committee keeps saying "Candidate A just fits better."',
+     opts:[
+      {l:'A',t:'Hire Candidate A — experience and culture fit are the right criteria',b:'"Culture fit" typically means familiarity. Choosing Candidate A because they resemble the existing team is how homogeneous leadership compounds itself.',score:0,type:'bad',result:'"Culture fit" is the most common mechanism through which structural DEI fails. It consistently disadvantages candidates from underrepresented backgrounds. The result: diverse resumes, non-diverse teams.'},
+      {l:'B',t:'Hire Candidate B — the 2-year experience gap is bridgeable; the perspective gap isn\'t',b:'You make a deliberate choice to add something your team genuinely lacks. The user research background is additive in ways Candidate A cannot match.',score:20,type:'good',result:'Correct. Meaningful DEI requires deliberate choices, not just removing barriers. Candidate B brings capabilities the team doesn\'t have. That\'s inclusion in practice — not a charity hire.'},
+      {l:'C',t:'Add a third interview round to "make sure" before deciding',b:'"Waiting for more data" is a classic way to defer a decision you\'ve already made. Extra rounds typically disadvantage the non-referred candidate.',score:5,type:'warn',result:'Process theater. Both candidates have had full evaluations. Adding rounds signals avoidance, not due diligence. It tells Candidate B the bar keeps moving.'},
+      {l:'D',t:'Create a 3rd, 4th, and possibly 5th round — just to be absolutely certain',b:'Candidate A\'s CEO uncle has called twice. Candidate B has accepted an offer elsewhere. The role remains unfilled.',score:0,type:'bad',result:'Indefinite process is a decision. You\'ve chosen indecision over accountability, and the outcome is an unfilled role and a lesson in how not to run a hiring process.'},
+     ]},
+    {title:'Zero women have been promoted to floor supervisor at your plant in six years',body:'An OCS-Mfg HR review shows women are 38% of the floor workforce but 0% of floor supervisors — for six straight years. You raise this with the plant manager. His response: "We promote based on performance. If women aren\'t applying, that\'s not our problem." You pull the data: women do apply — at lower rates, and when they do, they\'re promoted at even lower rates.',
+     opts:[
+      {l:'A',t:'Accept the explanation — if it\'s merit-based, the numbers will sort themselves out',b:'The data directly contradicts the explanation. When women apply, they\'re promoted at lower rates. The merit argument doesn\'t account for the selection data.',score:0,type:'bad',result:'This is exactly the structural inequity DEI exists to address. When application and selection rates differ by group, the process is the problem — not the candidates.'},
+      {l:'B',t:'Commission an independent audit of the promotion process and establish accountability metrics',b:'You treat the data as evidence of a process failure, not a people failure. An independent audit removes the plant manager\'s ability to certify his own fairness.',score:20,type:'good',result:'Correct. Equity means examining the process. Audit + structural reform — standardized criteria, blind scoring, accountability metrics — is how structural DEI actually works.'},
+      {l:'C',t:'Launch a mentorship program to help female employees "prepare" for supervisor roles',b:'You\'ve framed a process failure as a candidate readiness problem. Mentorship doesn\'t fix biased evaluation criteria.',score:5,type:'warn',result:'The pipeline fallacy. The data shows women being rejected at higher rates when they apply. That\'s not a readiness problem — it\'s a selection process problem.'},
+      {l:'D',t:'Add "Equal Opportunity Employer" to the footer of the careers page and call it addressed',b:'The footer has been updated. The promotion data has not changed. Six years of zero supervisors remains the reality.',score:0,type:'bad',result:'This is minimum legal compliance with zero structural impact. Danielle said "actions." A footer note is not an action.'},
+     ]},
+    {title:'Your marketing team is 91% white and your customers just noticed',body:'OCS-Retail\'s customer base shifted: 42% now identify as non-white, up from 18% three years ago. Your marketing team of 12 is 91% white. A campaign last quarter received public criticism for representation that missed. Your CMO: "We want diverse talent — we just can only hire who applies."',
+     opts:[
+      {l:'A',t:'Post the same listings on more job boards and wait for different results',b:'If your sourcing process produced a 91% homogeneous team, distributing the same process to more platforms produces a marginally different result.',score:0,type:'bad',result:'Performative DEI. The process that created this outcome is still running. Changing the channel without changing the process changes very little.'},
+      {l:'B',t:'Redesign sourcing: partner with HBCUs, HSIs, diverse professional orgs; audit screening criteria for hidden bias',b:'You address the structural source of the problem — where you look and what you filter for. This is how Unilever embedded DEI into its talent operations.',score:20,type:'good',result:'Correct. Structural DEI means changing the system that produces the outcome. Sourcing + criteria review is the actual intervention, not the job board.'},
+      {l:'C',t:'Set a diversity target and require diverse interview slates for every role',b:'Diverse slates are better than nothing. Without sourcing and criteria changes, the same filters select the same profiles.',score:10,type:'warn',result:'Slates help but don\'t fix the pipeline. Pair with sourcing changes and criteria audits for structural impact. Slates alone generate more rejection letters.'},
+      {l:'D',t:'Put a diverse stock photo on the careers page and update the tagline to "OCS: For Everyone"',b:'The photo is diverse. The team is not. The customers already know the difference.',score:0,type:'bad',result:'This is the exact definition of performative DEI. You\'ve changed the marketing without changing anything structural. The next campaign will also miss the mark.'},
+     ]},
+    {title:'Your manager is documenting a senior consultant\'s "accent" as a performance concern — clients disagree',body:'Amara is a senior OCS-Services consultant who consistently delivers excellent work. Three times this year, her manager documented her "communication style" and "accent" as performance concerns. The clients Amara works with have never raised this. Her client satisfaction scores are among the highest in the practice.',
+     opts:[
+      {l:'A',t:'Defer to the manager — they know the client relationships better than you do',b:'You have client satisfaction data. The manager has an assertion. You are choosing the assertion over the evidence.',score:0,type:'bad',result:'Performance evaluations that cite a protected characteristic without client evidence are not performance management. They are discrimination. Deferring to the manager makes you complicit.'},
+      {l:'B',t:'Investigate the documentation against the client data, then address the manager\'s bias formally',b:'You treat the gap between what the manager wrote and what clients actually said as requiring action. Amara is protected. The manager is held accountable.',score:20,type:'good',result:'Correct. Equity means the process is fair. Formal review of biased documentation followed by manager accountability is structural DEI in practice.'},
+      {l:'C',t:'Enroll Amara in an executive presence course to help her "navigate client expectations"',b:'You\'ve identified a discrimination problem and responded by asking the person being discriminated against to change. This is the opposite of equity.',score:0,type:'bad',result:'Classic equity failure. You\'ve located the problem in Amara when the data locates it in her manager\'s process. An executive presence course does not fix a biased evaluation.'},
+      {l:'D',t:'Promote Amara immediately and send the manager on an extended "leadership retreat" indefinitely',b:'Amara deserves recognition. The indefinite retreat is not an HR process. Several new problems have been created.',score:0,type:'bad',result:'The retreat is not available as a disciplinary option. Your HR team would like a word. The correct path involves formal documentation and process accountability, not geographic reassignment.'},
+     ]},
+  ],
+};
+
+const PILLAR_KEYS=['ethics','community','environment','employee','dei'];
+const PILLAR_LABELS=['Ethical Standards','Community Building','Environmental Sustainability','Employee Well-being','Diversity, Equity & Inclusion'];
+const PILLAR_SCREENS=[2,3,4,5,6];
+
+let cur=0, sel=-1, teamName='';
+let kcAnswered=[false,false,false];
+let decisions={ethics:-1,community:-1,environment:-1,employee:-1,dei:-1};
+let actions={ethics:'',community:'',environment:'',employee:'',dei:''};
+let evalChecks={ethics:[false,false,false],community:[false,false,false],environment:[false,false,false],employee:[false,false,false],dei:[false,false,false]};
+let csrScore=0;
+
+const SCORE_MAP={good:20,warn:10,bad:0};
+
+function selectOrg(idx,card){
+  document.querySelectorAll('.org-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected'); sel=idx;
+  document.getElementById('setup-hint').innerHTML='<strong style="color:var(--teal-light)">Selected: '+ORGS[idx].name+'</strong> — enter your team name and click Next.';
+}
+
+function answerKC(qIdx, optIdx, correct, el){
+  if(kcAnswered[qIdx])return;
+  kcAnswered[qIdx]=true;
+  const correctIndices=[1,2,1];
+  const wrap=document.getElementById('kc-'+qIdx);
+  wrap.querySelectorAll('.kc-opt').forEach((o,i)=>{
+    if(i===optIdx)o.classList.add(correct?'selected-right':'selected-wrong');
+    if(i===correctIndices[qIdx])o.classList.add('reveal-right');
+  });
+  const fb=document.getElementById('kc-fb-'+qIdx);
+  fb.className='kc-feedback show '+(correct?'right':'wrong');
+  const feedbacks=[
+    [
+      'Close — J&J is a great ethics case but it\'s the opposite situation: radical transparency that rebuilt trust. Your VP is proposing the opposite. Think fraud, not crisis management.',
+      'Correct. Enron executives used mark-to-market accounting to book projected future revenue as real revenue — exactly what your VP is describing. The Sarbanes-Oxley Act of 2002 exists because of this conversation.',
+      'Patagonia is an admirable company but irrelevant here. They voluntarily sacrificed margin for environmental values. Your VP is trying to manufacture revenue that doesn\'t exist yet.',
+      'Theranos is genuinely tempting here, but Theranos was about fabricating product capability. This is about fabricating financial results — which is Enron\'s specific flavor of fraud. Also yes, this is probably a Theranos situation too.',
+    ],
+    [
+      'A Moral Manager explicitly uses ethical principles as decision criteria — she has never once done that. Following rules is the floor, not the ceiling.',
+      'An Immoral Manager actively violates ethical norms and is willing to break laws. She hasn\'t done that — she\'s fully compliant. She\'s just not asking the right questions.',
+      'Correct. Amoral Managers occupy the middle ground: compliant, profit-focused, and ethically disengaged. "If it\'s legal, it\'s fine" is their motto. Most organizations are full of them — including, probably, OCS.',
+      'A CEO who runs a company purely on profit-maximization and "if it\'s legal, it\'s fine" is... actually a reasonable description of some CEOs. But the framework here is the three-manager typology, and she fits Amoral exactly.',
+    ],
+    [
+      'Ethical Universalism is the opposite view — it holds that some principles apply across all cultures regardless of local context. The director is explicitly rejecting that position.',
+      'Correct. Ethical Relativism holds that right and wrong are defined by local cultural context. The director is arguing that OCS\'s home-country standards shouldn\'t be imposed on different cultures — that\'s textbook relativism.',
+      'Integrated Social Contracts Theory is the hybrid approach — it uses both universal norms AND local context. The director is going fully local with no universal floor. That\'s pure relativism, not a hybrid.',
+      'Vibes-based Ethics is not a framework in Chapter 9, but to be fair it describes a lot of how actual business decisions get made. Unfortunately Danielle wants something more defensible than vibes.',
+    ],
+  ];
+  fb.textContent=feedbacks[qIdx][optIdx]||'No feedback available.';
+}
+
+function buildScenario(key, titleId, bodyId, optsId, resultId, screenIdx){
+  const orgIdx=sel>=0?sel:0;
+  const sc=SCENARIOS[key][orgIdx];
+  document.getElementById(titleId).textContent=sc.title;
+  document.getElementById(bodyId).textContent=sc.body;
+  const wrap=document.getElementById(optsId); wrap.innerHTML='';
+  sc.opts.forEach((opt,i)=>{
+    const dc=document.createElement('div');
+    dc.className='decision-card'+(decisions[key]===i?' chosen':'');
+    dc.onclick=function(){
+      decisions[key]=i;
+      wrap.querySelectorAll('.decision-card').forEach(c=>c.classList.remove('chosen'));
+      dc.classList.add('chosen');
+      const res=document.getElementById(resultId);
+      res.className='result-callout show '+opt.type;
+      res.innerHTML='<div class="result-label">'+(opt.type==='good'?'✓ Danielle approves. This is the call.':opt.type==='warn'?'⚠ Danielle has notes.':'✗ Danielle is scheduling a meeting.')+'</div>'+opt.result;
+      recalcScore();
+      updateTracker();
+    };
+    dc.innerHTML=`<div class="decision-letter">${opt.l}</div><div><div class="decision-title">${opt.t}</div><div class="decision-body">${opt.b}</div></div>`;
+    wrap.appendChild(dc);
+  });
+  // restore previous selection
+  if(decisions[key]>=0){
+    const opt=sc.opts[decisions[key]];
+    wrap.querySelectorAll('.decision-card')[decisions[key]].classList.add('chosen');
+    const res=document.getElementById(resultId);
+    res.className='result-callout show '+opt.type;
+    res.innerHTML='<div class="result-label">'+(opt.type==='good'?'✓ Danielle approves. This is the call.':opt.type==='warn'?'⚠ Danielle has notes.':'✗ Danielle is scheduling a meeting.')+'</div>'+opt.result;
+  }
+  // restore action text
+  const taId='action-'+key;
+  const ta=document.getElementById(taId);
+  if(ta)ta.value=actions[key]||'';
+}
+
+function recalcScore(){
+  const orgIdx=sel>=0?sel:0;
+  let score=0;
+  PILLAR_KEYS.forEach(k=>{
+    const ci=decisions[k];
+    if(ci>=0){score+=SCENARIOS[k][orgIdx].opts[ci].score;}
+  });
+  csrScore=Math.min(100,score);
+}
+
+function updateTracker(){
+  document.getElementById('csr-tracker').classList.add('visible');
+  const pct=csrScore;
+  const fill=document.getElementById('csr-fill');
+  fill.style.width=pct+'%';
+  fill.style.background=pct>=70?'var(--green-light)':pct>=40?'var(--teal)':'var(--gold)';
+  const scoreEl=document.getElementById('csr-score');
+  scoreEl.textContent=csrScore+' / 100';
+  scoreEl.style.color=pct>=70?'var(--green-light)':pct>=40?'var(--teal-light)':'var(--gold-light)';
+  const badges=document.getElementById('csr-badges');
+  const orgIdx=sel>=0?sel:0;
+  const chips=PILLAR_KEYS.map((k,i)=>{
+    const ci=decisions[k];
+    if(ci<0)return null;
+    const s=SCENARIOS[k][orgIdx].opts[ci].score;
+    const cls=s>=15?'pos':s>=8?'zero':'neg';
+    const short=['Ethics','Comm','Env','EWB','DEI'][i];
+    return`<span class="csr-chip ${cls}">${short}: ${s}</span>`;
+  }).filter(Boolean);
+  badges.innerHTML=chips.length?chips.join(''):'<span style="font-family:var(--font-mono);font-size:9px;color:var(--text3)">decisions pending</span>';
+}
+
+function buildStrategyBoard(){
+  const grid=document.getElementById('strategy-grid');
+  grid.innerHTML='';
+  const colors=['var(--teal-light)','var(--gold-light)','var(--green-light)','#fb923c','#a78bfa'];
+  PILLAR_KEYS.forEach((k,i)=>{
+    const card=document.createElement('div');
+    card.className='strategy-card';
+    const text=actions[k]||'';
+    const filled=text.trim().length>0;
+    const chks=evalChecks[k];
+    card.innerHTML=`
+      <div class="strategy-card-pillar" style="color:${colors[i]}">${['01','02','03','04','05'][i]} · ${PILLAR_LABELS[i]}</div>
+      <div class="strategy-card-action ${filled?'filled':''}">${filled?text:'No action proposed yet — go back and fill this in.'}</div>
+      <div class="eval-checks">
+        <label class="eval-check ${chks[0]?'checked':''}"><input type="checkbox" ${chks[0]?'checked':''} onchange="toggleEval('${k}',0,this)"> Specific enough to implement</label>
+        <label class="eval-check ${chks[1]?'checked':''}"><input type="checkbox" ${chks[1]?'checked':''} onchange="toggleEval('${k}',1,this)"> Creative / innovative</label>
+        <label class="eval-check ${chks[2]?'checked':''}"><input type="checkbox" ${chks[2]?'checked':''} onchange="toggleEval('${k}',2,this)"> Differentiates OCS</label>
+      </div>`;
+    grid.appendChild(card);
+  });
+  // 5th card spans full width
+  const allCards=grid.querySelectorAll('.strategy-card');
+  if(allCards.length===5)allCards[4].style.gridColumn='1 / -1';
+}
+
+function toggleEval(key,idx,el){
+  evalChecks[key][idx]=el.checked;
+  el.closest('.eval-check').classList.toggle('checked',el.checked);
+}
+
+function updateNav(){
+  document.getElementById('nav-info').innerHTML='<span>Step '+(cur+1)+'</span> of '+TOTAL;
+  document.getElementById('btn-back').disabled=cur===0;
+  const nb=document.getElementById('btn-next');
+  nb.textContent=cur===TOTAL-1?'Finish':'Next';
+  nb.disabled=cur===TOTAL-1;
+  document.getElementById('progress-fill').style.width=(cur/(TOTAL-1)*100)+'%';
+  for(let i=0;i<TOTAL;i++){
+    const dot=document.getElementById('dot-'+i);if(!dot)continue;
+    dot.className='step-dot'+(i<cur?' done':i===cur?' active':'');
+    dot.textContent=i<cur?'✓':(i+1);
+  }
+  document.getElementById('step-label').textContent=NAMES[cur];
+}
+
+function show(idx){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+idx).classList.add('active');
+  cur=idx;updateNav();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function go(dir){
+  const next=cur+dir;
+  if(next<0||next>=TOTAL)return;
+  if(cur===0&&dir===1){
+    if(sel===-1){document.getElementById('setup-hint').textContent='Please select an OCS division before continuing.';document.getElementById('setup-hint').style.borderLeftColor='var(--red)';return;}
+    if(!teamName.trim()){document.getElementById('setup-hint').textContent='Please enter a team name before continuing.';document.getElementById('setup-hint').style.borderLeftColor='var(--red)';return;}
+  }
+  if(next===2)buildScenario('ethics','eth-title','eth-body','eth-opts','eth-result',2);
+  if(next===3)buildScenario('community','comm-title','comm-body','comm-opts','comm-result',3);
+  if(next===4)buildScenario('environment','env-title','env-body','env-opts','env-result',4);
+  if(next===5)buildScenario('employee','emp-title','emp-body','emp-opts','emp-result',5);
+  if(next===6)buildScenario('dei','dei-title','dei-body','dei-opts','dei-result',6);
+  if(next>=2)updateTracker();
+  if(next===7)buildStrategyBoard();
+  show(next);
+}
+
+// ── PDF GENERATION ──
+function downloadPDF(){
+  const{jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const W=210,M=20,CW=W-M*2;let y=M;
+  const add=(text,size,bold,color,indent)=>{
+    doc.setFontSize(size);doc.setFont('helvetica',bold?'bold':'normal');
+    doc.setTextColor(...(color||[20,25,40]));
+    doc.splitTextToSize(String(text),CW-(indent||0)).forEach(l=>{
+      if(y>270){doc.addPage();y=M;}doc.text(l,M+(indent||0),y);y+=size*.45;
+    });y+=1.5;
+  };
+  const rule=(c)=>{doc.setDrawColor(...(c||[200,205,215]));doc.line(M,y,W-M,y);y+=4;};
+  const sHead=(label,r,g,b)=>{
+    y+=3;doc.setFillColor(r||230,g||238,b||248);doc.rect(M,y-4,CW,8,'F');
+    doc.setFontSize(9);doc.setFont('helvetica','bold');doc.setTextColor(15,60,100);
+    doc.text(label,M,y);y+=5;rule([210,220,235]);
+  };
+
+  // Cover
+  doc.setFillColor(8,14,26);doc.rect(0,0,W,36,'F');
+  doc.setFontSize(20);doc.setFont('helvetica','bold');doc.setTextColor(14,165,200);
+  doc.text('OCS Ethics Commission',M,16);
+  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.setTextColor(143,163,192);
+  doc.text('Operation Clean Slate — CSR Strategy Dossier',M,24);
+  doc.setTextColor(100,120,150);
+  doc.text(new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),W-M,24,{align:'right'});
+  y=44;
+  const org=ORGS[sel>=0?sel:0];
+  add(teamName+' · '+org.code+' — '+org.name,13,true,[20,30,50]);
+  y+=2;rule();
+
+  // Knowledge check summary
+  sHead('PHASE 1 — ETHICS FOUNDATION SCAN');
+  const kcLabels=['Q1: Enron Case Recognition','Q2: Manager Typology','Q3: Ethical Relativism'];
+  const kcCorrect=[1,2,1];
+  kcLabels.forEach((lbl,i)=>{
+    const answered=kcAnswered[i];
+    add(lbl,9,true);
+    add(answered?'Question engaged':'Not completed',8,false,[120,130,150],4);
+    y+=1;
+  });
+  rule();
+
+  // Five pillars
+  const pillarColors=[[10,90,120],[140,100,15],[15,100,50],[180,70,10],[90,60,160]];
+  PILLAR_KEYS.forEach((k,i)=>{
+    if(y>250){doc.addPage();y=M;}
+    const orgIdx=sel>=0?sel:0;
+    const sc=SCENARIOS[k][orgIdx];
+    const ci=decisions[k];
+    const chosen=ci>=0?sc.opts[ci]:null;
+    sHead(['PILLAR 1 — ETHICAL STANDARDS','PILLAR 2 — COMMUNITY BUILDING','PILLAR 3 — ENVIRONMENTAL SUSTAINABILITY','PILLAR 4 — EMPLOYEE WELL-BEING','PILLAR 5 — DIVERSITY, EQUITY & INCLUSION'][i]);
+    add('Scenario: '+sc.title,9,true);
+    if(chosen){
+      add('Option '+chosen.l+' selected: '+chosen.t,9,false,[70,80,90]);
+      add(chosen.b,8,false,[100,110,120],4);
+      const quality=chosen.score>=15?'Strong ethical response':chosen.score>=8?'Moderate response — consider implications':'Weak ethical response — revisit this decision';
+      add('Assessment: '+quality,8,true,chosen.score>=15?[15,100,50]:chosen.score>=8?[140,100,15]:[160,40,40],4);
+    } else {
+      add('No decision recorded.',8,false,[150,155,165],4);
+    }
+    y+=3;
+    add('Action Proposal:',9,true);
+    const action=actions[k]||'';
+    add(action.trim()||'No action proposed.',9,false,action.trim()?[30,40,60]:[150,155,165],4);
+    const chks=evalChecks[k];
+    const evals=['Specific enough to implement','Creative / innovative','Differentiates OCS'];
+    const evalText=evals.filter((_,ei)=>chks[ei]).join(' · ')||'No criteria checked';
+    add('Self-evaluation: '+evalText,8,false,[80,90,110],4);
+    y+=2;rule();
+  });
+
+  // CSR Score
+  if(y>255){doc.addPage();y=M;}
+  sHead('CSR CREDIBILITY INDEX — FINAL SCORE');
+  const orgIdx=sel>=0?sel:0;
+  add('Total Score: '+csrScore+' / 100',12,true,csrScore>=70?[15,100,50]:csrScore>=40?[10,100,130]:[180,80,10]);
+  const rating=csrScore>=80?'Exemplary — OCS is operating as a moral organization':csrScore>=60?'Solid — strong ethical foundation with room to strengthen':csrScore>=40?'Developing — ethical instincts are present but inconsistent':'Emerging — significant opportunity to build ethical culture';
+  add('Assessment: '+rating,9,false,[70,80,90]);
+  y+=3;
+  PILLAR_KEYS.forEach((k,pi)=>{
+    const ci=decisions[k];
+    const sc=SCENARIOS[k][orgIdx];
+    const s=ci>=0?sc.opts[ci].score:0;
+    doc.setFontSize(8);doc.setFont('helvetica','normal');
+    doc.setTextColor(80,90,110);doc.text(PILLAR_LABELS[pi]+':',M,y);
+    doc.text(s+' / 20',W-M,y,{align:'right'});
+    y+=5;
+  });
+  rule();
+
+  // Key concepts ref
+  if(y>240){doc.addPage();y=M;}
+  sHead('KEY CONCEPTS — CHAPTER 9 REFERENCE');
+  [
+    ['Moral Manager','Makes decisions based on integrity and fairness; goes beyond legal compliance to do what is right.'],
+    ['Amoral Manager','Follows the law but treats ethics as irrelevant to business decisions; legal ≠ ethical.'],
+    ['Immoral Manager','Prioritizes self-interest or profit and is willing to break rules or act unethically to achieve them.'],
+    ['Triple Bottom Line (TBL)','Companies are accountable for Profit, People, and Planet — not profit alone.'],
+    ['CSR','Corporate Social Responsibility: the commitment to operate in ways that benefit stakeholders beyond shareholders.'],
+    ['Ethical Universalism','Some ethical principles apply across all cultures and cannot be justified by local context.'],
+    ['Ethical Relativism','Right and wrong are defined by local cultural norms; standards vary by context.'],
+    ['Ethics Washing','The appearance of CSR engagement without substantive action; increasingly detected by consumers and employees.'],
+  ].forEach(([term,def])=>{
+    if(y>265){doc.addPage();y=M;}
+    doc.setFontSize(8);doc.setFont('helvetica','bold');doc.setTextColor(15,60,100);
+    doc.text(term+':',M,y);
+    doc.setFont('helvetica','normal');doc.setTextColor(60,70,90);
+    const dl=doc.splitTextToSize(def,CW-36);
+    dl.forEach((l,li)=>doc.text(l,M+36,y+(li*4)));
+    y+=Math.max(6,dl.length*4)+1;
+  });
+
+  const pg=doc.getNumberOfPages();
+  for(let p=1;p<=pg;p++){
+    doc.setPage(p);doc.setFontSize(7);doc.setTextColor(130,140,160);
+    doc.text('OCS Ethics Commission · Operation Clean Slate · '+teamName,M,290);
+    doc.text('Page '+p+' of '+pg,W-M,290,{align:'right'});
+  }
+  doc.save('OCS_Ethics_Strategy_'+(teamName||'Team').replace(/\s+/g,'_')+'.pdf');
+}
+
+updateNav();
+</script>
+</body>
+</html>
